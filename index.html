@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarPocket® | Premium Energy</title>
+    <style>
+        :root { 
+            --solar-yellow: #FDB813; 
+            --dark-text: #1a1a1a; 
+            --card-white: rgba(255, 255, 255, 0.4);
+            --border: rgba(0, 0, 0, 0.15);
+        }
+
+        body { 
+            margin: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: var(--solar-yellow); 
+            color: var(--dark-text); 
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        nav { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            padding: 20px 8%; 
+            background: rgba(253, 184, 19, 0.9); 
+            backdrop-filter: blur(10px);
+            position: fixed; 
+            width: 84%; top: 0; z-index: 10000;
+            border-bottom: 1px solid var(--border);
+        }
+        .logo { font-size: 24px; font-weight: 900; cursor: pointer; }
+        .nav-links { display: flex; gap: 25px; list-style: none; }
+        .nav-links li { cursor: pointer; font-weight: 700; text-transform: uppercase; font-size: 13px; }
+
+        /* Page Layout */
+        .page { 
+            display: none; 
+            padding: 140px 10% 60px; 
+            min-height: 100vh; 
+            box-sizing: border-box; 
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .page.active { display: block !important; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* INTERACTIVE HOME BOX */
+        .hero-container {
+            text-align: center;
+            background: var(--card-white);
+            padding: 50px;
+            border-radius: 40px;
+            border: 2px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .selector-label { font-weight: 800; margin-bottom: 20px; display: block; font-size: 1.2rem; }
+
+        .device-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .chip {
+            padding: 12px 24px;
+            border: 2px solid var(--dark-text);
+            background: transparent;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .chip:hover, .chip.active {
+            background: var(--dark-text);
+            color: var(--solar-yellow);
+        }
+
+        #powerResult {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            display: none;
+            margin-top: 20px;
+            border: 1px solid var(--border);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        /* Sections & Cards */
+        .card {
+            background: var(--card-white);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 20px;
+            border: 1px solid var(--border);
+        }
+
+        /* Form Styling */
+        input, textarea {
+            width: 100%; padding: 15px; margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.6); border: 2px solid var(--dark-text);
+            border-radius: 12px; box-sizing: border-box; font-weight: 600;
+        }
+        .btn-submit {
+            background: var(--dark-text); color: var(--solar-yellow);
+            padding: 15px; border: none; border-radius: 12px;
+            width: 100%; font-weight: 900; cursor: pointer; font-size: 1rem;
+        }
+
+        #thankYou { display: none; text-align: center; padding: 50px; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo" onclick="showPage('home')">SolarPocket®</div>
+    <ul class="nav-links">
+        <li id="nav-home" class="active" onclick="showPage('home')">Home</li>
+        <li id="nav-about" onclick="showPage('about')">About</li>
+        <li id="nav-features" onclick="showPage('features')">Features</li>
+        <li id="nav-contact" onclick="showPage('contact')">Contact</li>
+    </ul>
+</nav>
+
+<section id="home" class="page active">
+    <div class="hero-container">
+        <h1 style="font-size: 3rem; margin-top: 0;">Solar Energy Estimator</h1>
+        <span class="selector-label">What device are you charging today?</span>
+        
+        <div class="device-grid">
+            <button class="chip" onclick="checkPower('iPhone', 3200)">iPhone</button>
+            <button class="chip" onclick="checkPower('Android', 5000)">Android</button>
+            <button class="chip" onclick="checkPower('Tablet', 8000)">Tablet / iPad</button>
+            <button class="chip" onclick="checkPower('Accessories', 500)">Watch / Pods</button>
+        </div>
+
+        <div id="powerResult">
+            <h3 id="resTitle" style="margin-top:0; color: #d49500;">Device Match Found!</h3>
+            <p id="resDesc"></p>
+            <p><strong>SolarPocket Requirement:</strong> Fast-charging USB-C & Hybrid Storage Active.</p>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="page">
+    <h1>Our Engineering</h1>
+    <div class="card">
+        <p>SolarPocket is a green-tech startup based in <strong>New Delhi, India</strong>. Mentored by experts at <strong>Delhi Technological University (DTU)</strong>, we are committed to energy independence.</p>
+        <p><strong>Founders:</strong> Maitrayee Tiwari & Ashish Kumar</p>
+    </div>
+</section>
+
+<section id="features" class="page">
+    <h1>Technical Specs</h1>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div class="card">
+            <h3>Fast Charging</h3>
+            <p>USB-A and USB-C ports providing optimized voltage for all mobile platforms.</p>
+        </div>
+        <div class="card">
+            <h3>Hybrid Cell</h3>
+            <p>Stores solar energy internally so you can charge your phone even at night.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="page">
+    <div id="contactForm">
+        <h1>Contact Our Team</h1>
+        <p>📍 Headquarters: New Delhi, India</p>
+        <form onsubmit="handleContact(event)">
+            <input type="text" id="visitorName" placeholder="Your Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <textarea rows="4" placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn-submit">Send Inquiry</button>
+        </form>
+    </div>
+
+    <div id="thankYou">
+        <h1 style="font-size: 4rem;">✨</h1>
+        <h1>Thank You, <span id="clientName"></span>!</h1>
+        <p>Your message has reached our team in New Delhi. We'll get back to you shortly.</p>
+        <button class="chip" onclick="location.reload()">Send Another</button>
+    </div>
+</section>
+
+<script>
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        document.querySelectorAll('.nav-links li').forEach(l => l.classList.remove('active'));
+        document.getElementById('nav-' + pageId).classList.add('active');
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    function checkPower(device, mah) {
+        const res = document.getElementById('powerResult');
+        const desc = document.getElementById('resDesc');
+        res.style.display = 'block';
+        
+        desc.innerHTML = `Your <strong>${device}</strong> typically needs about <strong>${mah} mAh</strong> of power. <br>SolarPocket's hybrid battery is designed to fill this capacity in high-efficiency cycles!`;
+    }
+
+    function handleContact(e) {
+        e.preventDefault();
+        const name = document.getElementById('visitorName').value;
+        document.getElementById('clientName').innerText = name;
+        document.getElementById('contactForm').style.display = 'none';
+        document.getElementById('thankYou').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
